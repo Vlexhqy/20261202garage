@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>地库入口三维模型查看器</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "./lib/three/three.module.js", "three/addons/": "./lib/three/addons/" } }
+  </script>
+</head>
+<body>
+  <div id="viewport"></div>
+
+  <header id="toolbar">
+    <div class="title">地库入口三维模型 <span id="stats"></span></div>
+    <div class="group" id="views">
+      <button data-view="overview">总览</button>
+      <button data-view="top">俯视</button>
+      <button data-view="rampTop">坡道入口</button>
+      <button data-view="portal">洞口</button>
+      <button data-view="garage">车库内部</button>
+    </div>
+    <div class="group">
+      <button id="btnSection" title="隐藏顶板、梁、灯具、管线并切换到俯视">剖视车库</button>
+      <button id="btnXray" title="顶板/覆土半透明显示">顶板半透明</button>
+      <button id="btnReset" title="显示全部图层和构件">全部显示</button>
+    </div>
+  </header>
+
+  <aside id="layers">
+    <div class="panel-title">图层 <span class="sub">勾选显示 / 隐藏，展开可定位构件</span></div>
+    <input id="search" type="search" placeholder="搜索构件：柱、道闸、灯管、车位线…">
+    <div id="layerList"></div>
+  </aside>
+
+  <aside id="info" class="hidden">
+    <div class="panel-title"><span id="infoTitle"></span><button id="infoClose" title="关闭">×</button></div>
+    <table id="infoTable"></table>
+    <div class="info-actions">
+      <button id="btnFocus">定位</button>
+      <button id="btnHide">隐藏此构件</button>
+      <button id="btnIsolate">只看此图层</button>
+    </div>
+  </aside>
+
+  <div id="tooltip"></div>
+  <div id="hint">左键拖动旋转 · 右键拖动平移 · 滚轮缩放 · 单击构件查看信息 · 双击构件定位 · 坐标原点为坡道起点地面（±0.00）</div>
+  <div id="loading"><div class="box"><div>正在加载模型…</div><div class="bar"><i id="bar"></i></div><div id="pct">0%</div></div></div>
+  <pre id="err"></pre>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
