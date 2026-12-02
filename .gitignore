@@ -1,0 +1,7 @@
+*.blend1
+__pycache__/
+renders/*_log.txt
+renders/flythrough/
+renders/flytest/
+renders/compare/diag_*.png
+renders/compare/preview.png
